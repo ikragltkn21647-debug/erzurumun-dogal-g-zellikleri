@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Erzurum'un Doğal Güzellikleri</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: white;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #163b46;
+            padding: 12px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 5;
+            box-sizing: border-box;
+        }
+
+        nav button {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+            border-radius: 5px;
+            margin: 5px;
+            padding: 10px 15px;
+        }
+
+        nav button:hover {
+            background-color: #39717d;
+        }
+
+        .sayfa {
+            display: none;
+            padding: 25px;
+            padding-top: 85px;
+        }
+
+        #anasayfa {
+            display: block;
+            padding: 0;
+        }
+
+        #anasayfa video {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+        }
+
+        .ana-yazi {
+            position: absolute;
+            top: 40%;
+            width: 100%;
+            color: white;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        #tanitim {
+            min-height: 100vh;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, #dceef2, #b8d9df, #edf5f5);
+            padding-top: 110px;
+        }
+
+        #tanitim h1 {
+            color: #163b46;
+            font-size: 36px;
+            margin-bottom: 35px;
+        }
+
+        #tanitim .aciklama {
+            background-color: rgba(255, 255, 255, 0.75);
+            padding: 20px;
+            border-radius: 10px;
+            color: #243746;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        #tanitim button {
+            background-color: #163b46;
+            margin-top: 25px;
+        }
+
+        #tanitim button:hover {
+            background-color: #39717d;
+        }
+
+        .kartlar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .kart {
+            width: 250px;
+            border: 1px solid gray;
+            padding: 10px;
+        }
+
+        .kart img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+        }
+
+        .resim-alani {
+            width: 80%;
+            max-width: 800px;
+            height: 400px;
+            margin: auto;
+            position: relative;
+        }
+
+        .detay-resim {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .kirmizi-nokta {
+            width: 22px;
+            height: 22px;
+            background-color: red;
+            border: 3px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            position: absolute;
+            transform: translate(-50%, -50%);
+        }
+
+        /* KIRMIZI NOKTALARIN KONUMU */
+
+        .palandoken-nokta {
+            left: 52%;
+            top: 22%;
+        }
+
+        .tortum-nokta {
+            left: 51%;
+            top: 58%;
+        }
+
+        .narman-nokta {
+            left: 67%;
+            top: 43%;
+        }
+
+        .tortumgolu-nokta {
+            left: 45%;
+            top: 55%;
+        }
+
+        .yedigoller-nokta {
+            left: 55%;
+            top: 48%;
+        }
+
+        .coruh-nokta {
+            left: 40%;
+            top: 60%;
+        }
+
+        .besgoller-nokta {
+            left: 60%;
+            top: 50%;
+        }
+
+        .hinis-nokta {
+            left: 48%;
+            top: 42%;
+        }
+
+        .yuzadalar-nokta {
+            left: 53%;
+            top: 57%;
+        }
+
+        .oltugokkusagi-nokta {
+            left: 65%;
+            top: 45%;
+        }
+
+        .atabotanik-nokta {
+            left: 50%;
+            top: 55%;
+        }
+
+        .elmalimagara-nokta {
+            left: 42%;
+            top: 48%;
+        }
+
+        .yildizkaya-nokta {
+            left: 58%;
+            top: 52%;
+        }
+
+        .aciklama {
+            max-width: 800px;
+            margin: 20px auto;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        #videoEkrani {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            z-index: 10;
+        }
+
+        #tanitimVideo {
+            width: 100%;
+            height: 100%;
+        }
+
+        #kapat {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            z-index: 11;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ÜST MENÜ -->
+
+    <nav>
+        <button onclick="sayfaGoster('anasayfa')">
+            Ana Sayfa
+        </button>
+
+        <button onclick="sayfaGoster('tanitim')">
+            Erzurum'u Tanıyalım
+        </button>
+
+        <button onclick="sayfaGoster('dogal')">
+            Doğal Güzellikler
+        </button>
+    </nav>
+
+
+    <!-- ANA SAYFA -->
+
+    <div id="anasayfa" class="sayfa">
+
+        <video autoplay muted loop>
+            <source src="erzurum.mp4" type="video/mp4">
+        </video>
+
+        <div class="ana-yazi">
+            <h1>Erzurum'un eşsiz güzelliklerini keşfetmeye hazır mısınız?</h1>
+
+            <button onclick="sayfaGoster('tanitim')">
+                Keşfetmek İçin Tıklayın
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- ERZURUM'U TANIYALIM -->
+
+    <div id="tanitim" class="sayfa">
+
+        <h1>Erzurum'u Tanıyalım</h1>
+
+        <p class="aciklama">
+            Erzurum, Doğu Anadolu Bölgesi'nde bulunan tarihi ve doğal
+            güzellikleriyle tanınan şehirlerimizden biridir.
+        </p>
+
+        <p class="aciklama">
+            Yüksek dağları, gölleri, şelaleleri ve geniş vadileriyle
+            dikkat çeken Erzurum, doğa turizmi açısından önemli bir
+            şehirdir.
+        </p>
+
+        <p class="aciklama">
+            Şehrin doğal güzellikleri her mevsim farklı manzaralar
+            sunar. Bu güzellikler Erzurum'un tanıtımına katkı sağlar.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">
+            Doğal Güzellikleri Keşfetmeye Hazır Mısınız?
+        </button>
+
+    </div>
+
+
+    <!-- DOĞAL GÜZELLİKLER -->
+
+    <div id="dogal" class="sayfa">
+
+        <h1>Erzurum'un Doğal Güzellikleri</h1>
+
+        <div class="kartlar">
+
+            <div class="kart">
+                <img src="palandoken.jpg">
+                <h3>Palandöken Dağı</h3>
+                <button onclick="sayfaGoster('palandoken')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="tortumselalesi.jpg">
+                <h3>Tortum Şelalesi</h3>
+                <button onclick="sayfaGoster('tortum')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="narmanperibacalari.jpg">
+                <h3>Narman Peribacaları</h3>
+                <button onclick="sayfaGoster('narman')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="tortumgolu.jpg">
+                <h3>Tortum Gölü</h3>
+                <button onclick="sayfaGoster('tortumgolu')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="ispiryedigoller.jpg">
+                <h3>İspir Yedigöller</h3>
+                <button onclick="sayfaGoster('yedigoller')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="coruhnehri.jpg">
+                <h3>Çoruh Nehri</h3>
+                <button onclick="sayfaGoster('coruh')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="narmanbesgoller.jpg">
+                <h3>Narman Beşgöller</h3>
+                <button onclick="sayfaGoster('besgoller')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="hiniskanyonlari.jpg">
+                <h3>Hınıs Kanyonları</h3>
+                <button onclick="sayfaGoster('hinis')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="tortumyuzadalar.jpg">
+                <h3>Tortum Yüzen Adalar</h3>
+                <button onclick="sayfaGoster('yuzadalar')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="oltugokkusagitepeleri.jpg">
+                <h3>Oltu Gökkuşağı Tepeleri</h3>
+                <button onclick="sayfaGoster('oltugokkusagi')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="atabotanikbahcesi.jpg">
+                <h3>Atabotanik Bahçesi</h3>
+                <button onclick="sayfaGoster('atabotanik')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="ispirelmalimagarasi.jpg">
+                <h3>İspir Elmalı Mağarası</h3>
+                <button onclick="sayfaGoster('elmalimagara')">Detayları Gör</button>
+            </div>
+
+            <div class="kart">
+                <img src="yildizkayamagarasi.jpg">
+                <h3>Yıldızkaya Mağarası</h3>
+                <button onclick="sayfaGoster('yildizkaya')">Detayları Gör</button>
+            </div>
+
+        </div>
+
+        <button onclick="sayfaGoster('tanitim')">Geri Dön</button>
+
+    </div>
+
+
+    <!-- PALANDÖKEN DAĞI -->
+
+    <div id="palandoken" class="sayfa">
+        <h1>Palandöken Dağı</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="palandoken.jpg">
+            <div class="kirmizi-nokta palandoken-nokta"
+                 onclick="videoAc('palandoken.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            Palandöken Dağı, Erzurum'un güneyinde yer alan yüksek bir dağdır.
+            Kış aylarında yoğun kar yağışı alır ve uzun kayak pistleriyle
+            Türkiye'nin önemli kış turizmi merkezlerinden biridir.
+            Muhteşem manzarasıyla yıl boyunca ziyaretçilerin ilgisini çeker.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- TORTUM ŞELALESİ -->
+
+    <div id="tortum" class="sayfa">
+        <h1>Tortum Şelalesi</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="tortumselalesi.jpg">
+            <div class="kirmizi-nokta tortum-nokta"
+                 onclick="videoAc('tortumselalesi.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            Tortum Şelalesi, Erzurum'un Uzundere ilçesinde bulunur.
+            Bir heyelan sonucunda Tortum Gölü'nün sularının yüksekten
+            dökülmesiyle oluşmuştur. Türkiye'nin en etkileyici şelalelerinden
+            biri olan bu alan, doğal manzarasıyla dikkat çeker.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- NARMAN PERİBACALARI -->
+
+    <div id="narman" class="sayfa">
+        <h1>Narman Peribacaları</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="narmanperibacalari.jpg">
+            <div class="kirmizi-nokta narman-nokta"
+                 onclick="videoAc('narmanperibacalari.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            Narman Peribacaları, kırmızı renkli kaya oluşumlarıyla tanınır.
+            Rüzgâr ve yağmur sularının kayaları uzun yıllar boyunca
+            aşındırması sonucunda meydana gelmiştir. Kendine özgü renkleri
+            ve şekilleriyle ziyaretçilerin ilgisini çeker.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- TORTUM GÖLÜ -->
+
+    <div id="tortumgolu" class="sayfa">
+        <h1>Tortum Gölü</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="tortumgolu.jpg">
+            <div class="kirmizi-nokta tortumgolu-nokta"
+                 onclick="videoAc('tortumgolu.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            Tortum Gölü, bir heyelan sonucunda oluşmuş doğal bir göldür.
+            Çevresindeki dağlar ve yeşil alanlarla güzel manzaralar oluşturur.
+            Aynı zamanda Tortum Şelalesi'ni besleyen önemli bir su kaynağıdır.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- İSPİR YEDİGÖLLER -->
+
+    <div id="yedigoller" class="sayfa">
+        <h1>İspir Yedigöller</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="ispiryedigoller.jpg">
+            <div class="kirmizi-nokta yedigoller-nokta"
+                 onclick="videoAc('yedigoller.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            İspir Yedigöller, yüksek dağların arasında yer alan göllerden
+            oluşur. Buzulların ve doğal aşınma süreçlerinin etkisiyle
+            şekillenen bu alan, berrak suları ve etkileyici manzaralarıyla
+            doğa severlerin ilgisini çeker.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- ÇORUH NEHRİ -->
+
+    <div id="coruh" class="sayfa">
+        <h1>Çoruh Nehri</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="coruhnehri.jpg">
+            <div class="kirmizi-nokta coruh-nokta"
+                 onclick="videoAc('coruhnehri.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            Çoruh Nehri, Erzurum çevresindeki dağlardan doğan ve vadiler
+            boyunca ilerleyen önemli bir akarsudur. Doğal vadileri ve
+            çevresindeki manzaralarıyla dikkat çeker. Rafting gibi
+            su sporları için de önemli alanlardan biridir.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- NARMAN BEŞGÖLLER -->
+
+    <div id="besgoller" class="sayfa">
+        <h1>Narman Beşgöller</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="narmanbesgoller.jpg">
+            <div class="kirmizi-nokta besgoller-nokta"
+                 onclick="videoAc('narmanbesgoller.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            Narman Beşgöller, doğal göl manzaralarıyla dikkat çeken
+            bir alandır. Çevresindeki arazi yapısı ve su birikimleri
+            bölgeye farklı bir görünüm kazandırır. Doğal güzellikleriyle
+            ziyaretçilerine sakin bir ortam sunar.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- HINIS KANYONLARI -->
+
+    <div id="hinis" class="sayfa">
+        <h1>Hınıs Kanyonları</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="hiniskanyonlari.jpg">
+            <div class="kirmizi-nokta hinis-nokta"
+                 onclick="videoAc('hiniskanyonlari.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            Hınıs Kanyonları, yüksek kayalıkları ve doğal oluşumlarıyla
+            dikkat çeker. Kanyonlar, akarsuların ve diğer aşındırma
+            etkilerinin kayaçları uzun yıllar boyunca şekillendirmesiyle
+            meydana gelir. Bölge etkileyici manzaralar sunar.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- TORTUM YÜZEN ADALAR -->
+
+    <div id="yuzadalar" class="sayfa">
+        <h1>Tortum Yüzen Adalar</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="tortumyuzadalar.jpg">
+            <div class="kirmizi-nokta yuzadalar-nokta"
+                 onclick="videoAc('tortumyuzadalar.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            Tortum Yüzen Adalar, su yüzeyinde bulunan bitki ve toprak
+            parçalarının bir araya gelmesiyle oluşan doğal yapılardır.
+            Su üzerinde hareket edebilen bu adalar, farklı görüntüleriyle
+            ilgi çekici doğal oluşumlardır.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- OLTU GÖKKUŞAĞI TEPELERİ -->
+
+    <div id="oltugokkusagi" class="sayfa">
+        <h1>Oltu Gökkuşağı Tepeleri</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="oltugokkusagitepeleri.jpg">
+            <div class="kirmizi-nokta oltugokkusagi-nokta"
+                 onclick="videoAc('oltugokkusagitepeleri.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            Oltu Gökkuşağı Tepeleri, farklı renklerdeki kaya katmanlarıyla
+            dikkat çeker. Bu renkler, kayaçların içerdiği minerallerden
+            kaynaklanır. Rüzgâr ve yağmurun etkisiyle şekillenen tepeler,
+            eşsiz manzaralar oluşturur.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- ATABOTANİK BAHÇESİ -->
+
+    <div id="atabotanik" class="sayfa">
+        <h1>Atabotanik Bahçesi</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="atabotanikbahcesi.jpg">
+            <div class="kirmizi-nokta atabotanik-nokta"
+                 onclick="videoAc('atabotanik.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            Atabotanik Bahçesi, çeşitli bitkilerin bulunduğu yeşil
+            alanlardan biridir. Farklı bitki türlerini bir arada
+            görebileceğiniz bu bahçe, doğayla iç içe vakit geçirmek
+            isteyen ziyaretçiler için güzel bir alandır.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- İSPİR ELMALI MAĞARASI -->
+
+    <div id="elmalimagara" class="sayfa">
+        <h1>İspir Elmalı Mağarası</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="ispirelmalimagarasi.jpg">
+            <div class="kirmizi-nokta elmalimagara-nokta"
+                 onclick="videoAc('ispirelmalimagarasi.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            İspir Elmalı Mağarası, doğal kaya oluşumlarıyla dikkat çeker.
+            Mağaralar, suyun kayaçları zamanla eritmesi ve aşındırması
+            sonucunda oluşabilir. İçindeki kaya şekilleri bölgeye
+            farklı ve ilgi çekici bir görünüm kazandırır.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- YILDIZKAYA MAĞARASI -->
+
+    <div id="yildizkaya" class="sayfa">
+        <h1>Yıldızkaya Mağarası</h1>
+
+        <div class="resim-alani">
+            <img class="detay-resim" src="yildizkayamagarasi.jpg">
+            <div class="kirmizi-nokta yildizkaya-nokta"
+                 onclick="videoAc('yildizkayamagarasi.mp4')"></div>
+        </div>
+
+        <p class="aciklama">
+            Yıldızkaya Mağarası, doğal kaya yapılarıyla dikkat çeker.
+            Mağaraların oluşumunda suyun kayaçları aşındırması ve
+            çözündürmesi etkili olabilir. Bu süreçler uzun yıllar
+            içinde farklı şekiller meydana getirir.
+        </p>
+
+        <button onclick="sayfaGoster('dogal')">Geri Dön</button>
+    </div>
+
+
+    <!-- VİDEO EKRANI -->
+
+    <div id="videoEkrani">
+
+        <span id="kapat" onclick="videoKapat()">X</span>
+
+        <video id="tanitimVideo" controls>
+            <source id="videoKaynak" src="" type="video/mp4">
+        </video>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function sayfaGoster(sayfaAdi) {
+
+            let sayfalar = document.getElementsByClassName("sayfa");
+
+            for (let i = 0; i < sayfalar.length; i++) {
+                sayfalar[i].style.display = "none";
+            }
+
+            document.getElementById(sayfaAdi).style.display = "block";
+        }
+
+
+        function videoAc(dosyaAdi) {
+
+            let video = document.getElementById("tanitimVideo");
+            let kaynak = document.getElementById("videoKaynak");
+
+            kaynak.src = dosyaAdi;
+
+            video.load();
+
+            document.getElementById("videoEkrani").style.display = "block";
+
+            video.play();
+        }
+
+
+        function videoKapat() {
+
+            let video = document.getElementById("tanitimVideo");
+
+            video.pause();
+
+            video.currentTime = 0;
+
+            document.getElementById("videoEkrani").style.display = "none";
+        }
+
+    </script>
+
+</body>
+</html>
